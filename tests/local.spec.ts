@@ -427,6 +427,27 @@ test('every picture links to its own file', async ({ page, request }) => {
   expect((await request.get('/andare/andare_showcase.jpg')).status()).toBe(200);
 });
 
+test.describe('dark-mode extensions', () => {
+  test.describe('night (our own dark palette is on screen)', () => {
+    test.use({ colorScheme: 'dark' });
+
+    test('we ask extensions to stay out', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('meta[name="darkreader-lock"]')).toHaveCount(1);
+    });
+  });
+
+  test.describe('day (the page is white)', () => {
+    test.use({ colorScheme: 'light' });
+
+    test('no lock, so an extension can darken the page', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('meta[name="darkreader-lock"]')).toHaveCount(0);
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    });
+  });
+});
+
 test('wide screens put the meta and captions in a rail on the right', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#/ep01');

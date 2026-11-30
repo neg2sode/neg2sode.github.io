@@ -10,12 +10,30 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Two neutral palettes: night (page on rgb(29,29,29)) and day (white).
-         Follow the system preference; tell extensions not to repaint it. -->
+    <!-- Two neutral palettes: night (page on rgb(29,29,29)) and day (white). -->
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="darkreader-lock" />
+
+    <!-- Dark-mode extensions (Dark Reader and friends, see
+         https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md):
+         only ask them to stay away when our own night palette is already on
+         screen. In day mode the page is white, so an extension is welcome to
+         darken it — a static lock would disable them everywhere. -->
+    <script>
+      (function () {
+        var lock = document.createElement('meta');
+        lock.name = 'darkreader-lock';
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        function sync() {
+          var wantLock = mq ? mq.matches : false;
+          if (wantLock && !lock.isConnected) document.head.appendChild(lock);
+          else if (!wantLock && lock.isConnected) lock.remove();
+        }
+        sync();
+        if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+      })();
+    </script>
 
     <title>雨林观察者的博客</title>
     <meta name="description" content="我目前只有播客(｡•́︿•̀｡)" />
