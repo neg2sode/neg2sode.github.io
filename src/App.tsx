@@ -157,11 +157,13 @@ function AndarePage() {
         </div>
 
         <figure className="app-showcase">
-          <img
-            src={andare.showcase}
-            alt={t('Andare screenshot', 'Andare 界面展示')}
-            loading="lazy"
-          />
+          <a className="showcase-media" href={andare.showcase} rel="noreferrer">
+            <img
+              src={andare.showcase}
+              alt={t('Andare screenshot', 'Andare 界面展示')}
+              loading="lazy"
+            />
+          </a>
           <figcaption>
             <ul>
               {(isZh ? andare.showcaseNotesZh : andare.showcaseNotes).map((note) => (
@@ -270,13 +272,15 @@ function BlockView({ block }: { block: Block }) {
   if (block.type === 'photo') {
     return (
       <figure className="shot">
-        <img
-          src={block.src}
-          alt={pick(locale, block.captionEn ?? block.caption, block.caption)}
-          width={1600}
-          height={1200}
-          loading="lazy"
-        />
+        <a className="shot-media" href={block.src} rel="noreferrer">
+          <img
+            src={block.src}
+            alt={pick(locale, block.captionEn ?? block.caption, block.caption)}
+            width={1600}
+            height={1200}
+            loading="lazy"
+          />
+        </a>
         <figcaption>
           {pick(locale, block.captionEn ?? block.caption, block.caption)}
         </figcaption>

@@ -402,6 +402,31 @@ test('feed and avatar icons are linked from the document head', async ({ page, r
   await expect(page.locator('.site-foot a[href*="xiaoyuzhou"]')).toHaveCount(0);
 });
 
+test('every picture links to its own file', async ({ page, request }) => {
+  await page.goto('/#/ep01');
+  const links = page.locator('.notes .shot > a.shot-media');
+  await expect(links).toHaveCount(5);
+
+  const hrefs = await links.evaluateAll((anchors) =>
+    anchors.map((a) => a.getAttribute('href') ?? ''),
+  );
+  for (const href of hrefs) {
+    // Same paths as before — nothing moved, it just became clickable.
+    expect(href).toMatch(/^\/images\/ep01\/[^/]+\.jpeg$/);
+    expect((await request.get(href)).status()).toBe(200);
+  }
+  // The link and the image point at the same file.
+  const first = links.first();
+  await expect(first).toHaveAttribute('href', /01-inverness-lichen\.jpeg/);
+  await expect(first.locator('img')).toHaveAttribute('src', /01-inverness-lichen\.jpeg/);
+
+  // The app screenshot follows the same rule.
+  await page.goto('/#/andare');
+  const showcase = page.locator('.app-showcase > a.showcase-media');
+  await expect(showcase).toHaveAttribute('href', /andare_showcase\.jpg/);
+  expect((await request.get('/andare/andare_showcase.jpg')).status()).toBe(200);
+});
+
 test('wide screens put the meta and captions in a rail on the right', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#/ep01');

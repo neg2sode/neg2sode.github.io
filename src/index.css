@@ -425,6 +425,12 @@ p {
 .shot {
   margin: 1.6rem 0;
 }
+/* Clicking a picture opens that same file — the path never changes. */
+.shot-media,
+.showcase-media {
+  display: block;
+  cursor: zoom-in;
+}
 .shot img {
   width: 100%;
   border-radius: 10px;
@@ -488,7 +494,7 @@ p {
     }
     .head-row > .episode-head,
     .head-row > .app-head,
-    .shot > img,
+    .shot > .shot-media,
     .video-block > .video {
       grid-column: 1;
       min-width: 0;
@@ -526,7 +532,7 @@ p {
       align-items: start;
       margin: 0;
     }
-    .notes > .app-showcase > img {
+    .notes > .app-showcase > .showcase-media {
       grid-column: 1;
       min-width: 0;
     }

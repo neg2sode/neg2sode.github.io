@@ -57,7 +57,7 @@ function blockToHtml(block) {
   }
   if (block.type === 'photo') {
     return (
-      `<figure><img src="${absolute(block.src)}" alt="${xml(block.caption)}" />` +
+      `<figure><a href="${absolute(block.src)}"><img src="${absolute(block.src)}" alt="${xml(block.caption)}" /></a>` +
       `<figcaption>${xml(block.caption)}</figcaption></figure>`
     );
   }
