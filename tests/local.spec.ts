@@ -56,11 +56,18 @@ test.describe('day mode (prefers-color-scheme: light)', () => {
       'color',
       'rgb(6, 122, 107)',
     );
-    // The document advertises both schemes, and the page follows the OS.
+    // The document advertises BOTH schemes — that is what extensions (Noir)
+    // sniff to decide the site already ships a dark mode.
     const scheme = await page.evaluate(
       () => getComputedStyle(document.documentElement).colorScheme,
     );
     expect(scheme).toContain('light');
+    expect(scheme).toContain('dark');
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+      'content',
+      'light dark',
+    );
+    await expect(page.locator('meta[name="supported-color-schemes"]')).toHaveCount(1);
 
     // Article + app page stay neutral in day mode too.
     for (const route of ['/#/ep01', '/#/andare']) {

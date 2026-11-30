@@ -1,28 +1,31 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Two palettes, one geometry: a neutral night mode (the page on rgb(29, 29, 29))
-   and a neutral day mode (white). Every surface is a pure grey in both — no
-   green/blue cast anywhere; the only colour is the teal accent, retuned per
+   Two palettes, one geometry: a neutral day mode (white) and a neutral night
+   mode (the page on rgb(29, 29, 29)). Every surface is a pure grey in both —
+   no green/blue cast anywhere; the only colour is the teal accent, retuned per
    palette so links stay readable on their background.
+
+   Day is the base and night lives inside @media (prefers-color-scheme: dark).
+   That is also the shape dark-mode extensions sniff for when deciding whether
+   a site already has a dark mode (Noir, Dark Reader, …).
 
    Type: one big, confident size stepped with the viewport (clamp), so the text
    is the design. On narrow screens the side padding stays modest, text and
    photos sit close to the edge.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Night: the page sits on rgb(29, 29, 29). The other surfaces keep the same
-     number of steps above / below it, so the cards still read as raised. */
-  --bg: #1d1d1d;
-  --bg-raised: #232323; /* +6 — cards on the home page only */
-  --bg-sunken: #161616; /* -7 — media wells, code */
-  --fg: #e8e8e8;
-  --muted: #b1b1b1;
-  --faint: #707070;
-  --line: #303030;
-  --line-strong: #4a4a4a;
+  /* Day: white page, grey furniture, a deeper teal that keeps AA contrast. */
+  --bg: #ffffff;
+  --bg-raised: #f6f6f6; /* cards on the home page only */
+  --bg-sunken: #ededed; /* media wells, code */
+  --fg: #161616;
+  --muted: #5f5f5f;
+  --faint: #787878;
+  --line: #e5e5e5;
+  --line-strong: #c9c9c9;
 
-  /* Accent on a dark background. */
-  --accent: #03bfa5;
-  --accent-bright: #2fd4bd;
+  /* #067a6b clears 4.5:1 on white; hover goes darker, not brighter. */
+  --accent: #067a6b;
+  --accent-bright: #016b5c;
 
   /* Layout metrics: one text measure, one note rail. `ch` resolves in the body
      font (≈0.53em), so 62ch + 3ch + 20ch ≈ 966px at 21.5px — the two columns
@@ -36,27 +39,27 @@
   --font-body: 'Source Serif 4 Variable', 'Noto Serif SC', 'Songti SC',
     'Noto Serif CJK SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
 
-  color-scheme: dark;
+  /* Both palettes are supported; the UA picks form controls / scrollbars. */
+  color-scheme: light dark;
   background: var(--bg);
 }
 
-/* Day: white page, grey furniture, a deeper teal that keeps AA contrast. */
-@media (prefers-color-scheme: light) {
+/* Night: the page sits on rgb(29, 29, 29). The other surfaces keep the same
+   number of steps above / below it, so the cards still read as raised. */
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #ffffff;
-    --bg-raised: #f6f6f6;
-    --bg-sunken: #ededed;
-    --fg: #161616;
-    --muted: #5f5f5f;
-    --faint: #787878;
-    --line: #e5e5e5;
-    --line-strong: #c9c9c9;
+    --bg: #1d1d1d;
+    --bg-raised: #232323; /* +6 */
+    --bg-sunken: #161616; /* -7 */
+    --fg: #e8e8e8;
+    --muted: #b1b1b1;
+    --faint: #707070;
+    --line: #303030;
+    --line-strong: #4a4a4a;
 
-    /* #067a6b clears 4.5:1 on white; hover goes darker, not brighter. */
-    --accent: #067a6b;
-    --accent-bright: #016b5c;
-
-    color-scheme: light;
+    /* Accent on a dark background. */
+    --accent: #03bfa5;
+    --accent-bright: #2fd4bd;
   }
 }
 
