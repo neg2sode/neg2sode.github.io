@@ -161,21 +161,23 @@ interface Scene {
 
 function buildScene(w: number, h: number): Scene {
   const rand = mulberry32(0x1b873593);
-  const groundY = h * 0.845;
-  const margin = Math.max(10, w * 0.055);
+  const groundY = h * 0.8;
+  const margin = Math.max(14, w * 0.05);
   const usable = w - margin * 2;
   const glyphs: Glyph[] = [];
   const blades: Blade[] = [];
 
   // Every blade starts life as a 草 glyph that falls onto the same spot.
-  const count = Math.round(clamp(w / 9.5, 36, 100));
-  const glyphUnit = clamp(w * 0.026, 13, 31);
+  // Grass gets its own height budget so tall screens still feel like a field.
+  const grassBase = Math.min(h * 0.3, w * 0.9);
+  const count = Math.round(clamp((w * h) / 4500, 52, 175));
+  const glyphUnit = clamp(w * 0.04, 14, 40);
   for (let i = 0; i < count; i++) {
     const x = margin + usable * ((i + 0.5) / count) + (rand() - 0.5) * (usable / count) * 0.6;
     const morphAt = 2.0 + (x / w) * 1.25 + rand() * 0.25;
     glyphs.push({
       x: clamp(x + (rand() - 0.5) * w * 0.1, 8, w - 8),
-      y: h * (0.07 + rand() * 0.6),
+      y: h * (0.06 + rand() * 0.68),
       groundY,
       size: glyphUnit * (0.5 + rand() * 1.8),
       rot: (rand() - 0.5) * 0.5,
@@ -186,7 +188,9 @@ function buildScene(w: number, h: number): Scene {
     });
 
     const front = rand() < 0.12;
-    const height = h * (0.09 + rand() * 0.22) * (front ? 0.55 : 1);
+    const tall = !front && rand() < 0.12;
+    const height =
+      grassBase * (tall ? 0.85 + rand() * 0.35 : 0.32 + rand() * 0.65) * (front ? 0.45 : 1);
     blades.push({
       x,
       groundY,
@@ -200,7 +204,7 @@ function buildScene(w: number, h: number): Scene {
       front,
     });
 
-    if (rand() < 0.72) {
+    if (rand() < (count > 120 ? 0.55 : 0.72)) {
       const h2 = height * (0.35 + rand() * 0.35);
       blades.push({
         x: x + (rand() < 0.5 ? -1 : 1) * (2 + rand() * 5),
@@ -218,18 +222,18 @@ function buildScene(w: number, h: number): Scene {
   }
 
   const creams: Cream[] = [];
-  const creamCount = Math.round(clamp(w / 85, 5, 8));
+  const creamCount = Math.round(clamp(w / 160, 5, 8));
   for (let j = 0; j < creamCount; j++) {
-    const unit = Math.min(h * (0.22 + rand() * 0.05), w * 0.27);
+    const unit = Math.min(h * (0.24 + rand() * 0.08), w * 0.36);
     const chips: Chip[] = [];
-    for (let k = 0; k < 7; k++) {
+    for (let k = 0; k < 9; k++) {
       const angle = rand() * TAU;
       const dist = Math.sqrt(rand()) * 0.2 * unit;
       chips.push({
         x: Math.cos(angle) * dist,
         y: -0.82 * unit + Math.sin(angle) * dist * 0.75,
-        rx: unit * (0.022 + rand() * 0.02),
-        ry: unit * (0.012 + rand() * 0.012),
+        rx: unit * (0.016 + rand() * 0.016),
+        ry: unit * (0.009 + rand() * 0.011),
         rot: rand() * TAU,
       });
     }
@@ -250,7 +254,8 @@ function buildScene(w: number, h: number): Scene {
   }
 
   const motes: Mote[] = [];
-  for (let k = 0; k < 26; k++) {
+  const moteCount = Math.round(clamp(w / 50, 24, 40));
+  for (let k = 0; k < moteCount; k++) {
     motes.push({
       x: margin + rand() * usable,
       y: groundY - h * (0.04 + rand() * 0.4),
@@ -592,33 +597,27 @@ export default function GrassPage() {
   }, [reduced, nonce]);
 
   return (
-    <div className="grass-page">
-      <header className="grass-head">
-        <p className="episode-kicker">Abstract</p>
-        <h1 className="episode-title">{t('Grass', '草')}</h1>
-      </header>
-      <div
-        className="grass-stage"
-        ref={stageRef}
+    <main className="grass-screen" ref={stageRef}>
+      <canvas
+        ref={canvasRef}
         role="img"
         aria-label={t(
           'Animated scene: grass characters fall, become grass, and mint ice cream pops out of it.',
           '动画：一堆「草」落下来，长成草，草里冒出薄荷冰淇淋。',
         )}
-      >
-        <canvas ref={canvasRef} aria-hidden="true" onClick={replay} />
-        {!reduced && (
-          <button
-            type="button"
-            className="grass-replay"
-            onClick={replay}
-            aria-label={t('Replay', '重播')}
-            title={t('Replay', '重播')}
-          >
-            ↻
-          </button>
-        )}
-      </div>
-    </div>
+        onClick={replay}
+      />
+      {!reduced && (
+        <button
+          type="button"
+          className="grass-replay"
+          onClick={replay}
+          aria-label={t('Replay', '重播')}
+          title={t('Replay', '重播')}
+        >
+          ↻
+        </button>
+      )}
+    </main>
   );
 }

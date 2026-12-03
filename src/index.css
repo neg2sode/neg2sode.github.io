@@ -734,35 +734,31 @@ p {
 }
 
 /* ── Grass page (#/cao): one screen, three beats ───────────────────────────── */
-.grass-head {
-  margin-bottom: 1.4rem;
-}
-.grass-stage {
-  position: relative;
-  height: clamp(20rem, 62vh, 36rem);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-sunken);
+/* No site shell here: the page is the animation, the whole viewport is the frame. */
+.grass-screen {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
-  cursor: pointer;
+  background: var(--bg-sunken);
 }
-.grass-stage canvas {
+.grass-screen canvas {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: pointer;
   touch-action: manipulation;
 }
 .grass-replay {
   position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
-  width: 2rem;
-  height: 2rem;
+  right: max(0.7rem, env(safe-area-inset-right));
+  bottom: max(0.7rem, env(safe-area-inset-bottom));
+  width: 2.15rem;
+  height: 2.15rem;
   padding: 0;
   display: grid;
   place-items: center;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1;
   color: var(--accent);
   background: var(--bg);
@@ -775,10 +771,4 @@ p {
 .grass-replay:hover {
   opacity: 1;
   border-color: var(--accent);
-}
-@media (max-width: 600px) {
-  .grass-stage {
-    height: clamp(22rem, 64vh, 30rem);
-    border-radius: 4px;
-  }
 }

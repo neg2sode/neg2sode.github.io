@@ -435,6 +435,9 @@ export default function App() {
     }
   }, [isZh, t]);
 
+  // The grass page is not part of the site shell: the whole viewport is the work.
+  if (route === 'cao') return <GrassPage />;
+
   const current = episodes.find((ep) => ep.id === route);
 
   let page;
@@ -442,13 +445,6 @@ export default function App() {
     page = <AndarePage />;
   } else if (route === 'andare/privacy') {
     page = <PrivacyPage />;
-  } else if (route === 'cao') {
-    page = (
-      <>
-        <PageTop to="#/" label={t('Home', '去主页')} />
-        <GrassPage />
-      </>
-    );
   } else {
     page = current ? <EpisodePage ep={current} /> : <Home />;
   }
