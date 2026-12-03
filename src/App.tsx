@@ -9,6 +9,7 @@ import {
 } from './content/episodes';
 import { andare } from './content/andare';
 import { andarePrivacy } from './content/andare-privacy';
+import GrassPage from './GrassPage';
 import { useLocale, pick, type Locale } from './locale';
 
 // ── Tiny hash router (GitHub Pages friendly: no server config needed) ──────────
@@ -441,6 +442,13 @@ export default function App() {
     page = <AndarePage />;
   } else if (route === 'andare/privacy') {
     page = <PrivacyPage />;
+  } else if (route === 'cao') {
+    page = (
+      <>
+        <PageTop to="#/" label={t('Home', '去主页')} />
+        <GrassPage />
+      </>
+    );
   } else {
     page = current ? <EpisodePage ep={current} /> : <Home />;
   }

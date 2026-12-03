@@ -27,6 +27,11 @@
   --accent: #067a6b;
   --accent-bright: #016b5c;
 
+  /* The one exception to the grey/teal rule: the grass-page waffle cone. */
+  --cone: #d9a15c;
+  --cone-deep: #9c6a2f;
+  --choco: #17120f;
+
   /* Layout metrics: one text measure, one note rail. `ch` resolves in the body
      font (≈0.53em), so 62ch + 3ch + 20ch ≈ 966px at 21.5px — the two columns
      fit from 1020px up. */
@@ -60,6 +65,10 @@
     /* Accent on a dark background. */
     --accent: #03bfa5;
     --accent-bright: #2fd4bd;
+
+    --cone: #cf9a5a;
+    --cone-deep: #8a5f2d;
+    --choco: #0c0907;
   }
 }
 
@@ -721,5 +730,55 @@ p {
   .app-icon {
     width: 4rem;
     height: 4rem;
+  }
+}
+
+/* ── Grass page (#/cao): one screen, three beats ───────────────────────────── */
+.grass-head {
+  margin-bottom: 1.4rem;
+}
+.grass-stage {
+  position: relative;
+  height: clamp(20rem, 62vh, 36rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+  cursor: pointer;
+}
+.grass-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+.grass-replay {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.grass-replay:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+@media (max-width: 600px) {
+  .grass-stage {
+    height: clamp(22rem, 64vh, 30rem);
+    border-radius: 4px;
   }
 }
